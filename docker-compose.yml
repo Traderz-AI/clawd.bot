@@ -1,0 +1,37 @@
+version: '3.8'
+services:
+  homeassistant:
+    image: homeassistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /mnt/external_ssd/homeassistant:/config
+    environment:
+      - TZ=America/New_York # Set your timezone
+
+  gdevelop:
+    image: gdevelopplatform/gdevelop:latest
+    container_name: gdevelop
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - /mnt/external_ssd/gdevelop:/workspace
+    environment:
+      - TZ=America/New_York
+
+  management-ui:
+    build: ./ui
+    container_name: clawd-bot-ui
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    volumes:
+      - /mnt/external_ssd/ui:/app/data
+    environment:
+      - TZ=America/New_York
+
+# Add more containers for trading, coding, etc. as needed
+# All volumes point to external SSD for offline, persistent storage
+# Adjust /mnt/external_ssd to your actual SSD mount path
